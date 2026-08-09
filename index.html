@@ -24,7 +24,74 @@
 </head>
 <body class="p-3 md:p-6">
 
-<div class="max-w-5xl mx-auto">
+<!-- ================= যোগ্যতা ও শর্তাবলি (এন্ট্রি গেট) ================= -->
+<div class="p-5 md:p-6">
+    <ul class="space-y-4 mb-5">
+        <li class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-blue-100 text-blue-800 font-bold text-sm flex items-center justify-center">১</span>
+            <p class="text-sm md:text-base text-gray-700">
+                <span class="font-bold text-gray-900">জাকাতের হকদার:</span>
+                আবেদনকারীকে অবশ্যই ইসলামী শরিয়াহ অনুযায়ী জাকাত গ্রহণের উপযুক্ত হতে হবে।
+            </p>
+        </li>
+
+        <li class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-blue-100 text-blue-800 font-bold text-sm flex items-center justify-center">২</span>
+            <p class="text-sm md:text-base text-gray-700">
+                <span class="font-bold text-gray-900">বাস্তব অভিজ্ঞতা:</span>
+                সংশ্লিষ্ট কর্মক্ষেত্রে আবেদনকারীর ন্যূনতম ৩ থেকে ৫ বছরের বাস্তব অভিজ্ঞতা থাকা আবশ্যক।
+            </p>
+        </li>
+
+        <li class="flex gap-3 items-start">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-blue-100 text-blue-800 font-bold text-sm flex items-center justify-center">৩</span>
+            <p class="text-sm md:text-base text-gray-700">
+                <span class="font-bold text-gray-900">আবাসিক প্রশিক্ষণ:</span>
+                চূড়ান্তভাবে নির্বাচিত প্রার্থীদের আস-সুন্নাহ ফাউন্ডেশনের তত্ত্বাবধানে টানা দুই মাস আবাসিক অবস্থায় থেকে দ্বীনি শিক্ষা এবং নিজ নিজ পেশাগত দক্ষতার ওপর বিশেষ প্রশিক্ষণ গ্রহণ করতে হবে।
+            </p>
+        </li>
+    </ul>
+
+    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-3 rounded-lg mb-6">
+        <p class="text-xs md:text-sm text-gray-700">
+            <span class="font-bold text-yellow-800">বিশেষ দ্রষ্টব্য:</span>
+            প্রশিক্ষণ চলাকালীন দুই মাস অংশগ্রহণকারীদের উপযুক্ত ভাতা প্রদান করা হবে। এছাড়া, আবাসন ও আহারের সম্পূর্ণ ব্যয় আস-সুন্নাহ ফাউন্ডেশন বহন করবে।
+        </p>
+    </div>
+
+    <p class="text-center text-sm font-semibold text-gray-700 mb-4">
+        উপরের শর্তাবলি পড়ে আপনি কি এই প্রকল্পে আবেদন করতে সম্মত?
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button
+            type="button"
+            onclick="agreeAndProceed()"
+            class="bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-300 w-full sm:w-auto">
+            হ্যাঁ, আমি সম্মত এবং আবেদন করতে চাই
+        </button>
+
+        <button
+            type="button"
+            onclick="declineApplication()"
+            class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 px-6 rounded-lg border border-gray-300 transition duration-300 w-full sm:w-auto">
+            না, আমি আগ্রহী নই
+        </button>
+    </div>
+</div>
+
+
+<!-- ================= অসম্মতি জানালে দেখানো বার্তা ================= -->
+<div id="declineMessage" class="hidden-section fixed inset-0 z-50 flex items-center justify-center p-4 text-center" style="background-color: rgba(15, 23, 42, 0.65);">
+    <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 md:p-8">
+        <svg class="mx-auto h-12 w-12 text-blue-700 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <p class="text-base md:text-lg font-semibold text-gray-800 mb-2">ধন্যবাদ, আপনার সময়ের জন্য।</p>
+        <p class="text-sm text-gray-600 mb-6">উপরে উল্লিখিত শর্তাবলি পূরণ না হলে এই মুহূর্তে আবেদন করার প্রয়োজন নেই।</p>
+        <button type="button" onclick="reopenModal()" class="text-blue-700 font-semibold underline text-sm">পুনরায় শর্তাবলি দেখুন</button>
+    </div>
+</div>
+
+<div class="max-w-5xl mx-auto hidden-section" id="mainFormWrapper">
     <!-- Header -->
     <div class="bg-blue-800 text-white p-6 rounded-t-xl text-center shadow-lg">
         <h1 class="text-2xl md:text-3xl font-bold tracking-wide">দক্ষতা ভিত্তিক উদ্যোক্তা তৈরী প্রকল্প-২০২৬</h1>
@@ -182,24 +249,18 @@
                 
                 <!-- পেশা এবং বেকার বিষয়ক প্রশ্ন -->
                 <div class="md:col-span-2">
-                    <label class="input-label">উপকারভোগীর পেশা</label>
+                    <label class="input-label">উপকারভোগীর বর্তমান পেশা</label>
                     <select class="input-field md:w-1/2" onchange="handleProfession(this.value)">
                         <option value="">নির্বাচন করুন</option>
-                        <option value="কৃষক">কৃষক</option>
-                        <option value="দিনমজুর">দিনমজুর</option>
-                        <option value="রিক্সা/ভ্যান চালক">রিকশা/ভ্যান চালক</option>
-                        <option value="মৎস্যজীবী">মৎস্যজীবী</option>
-                        <option value="গৃহকর্মী">গৃহকর্মী</option>
+                        <option value="মিষ্টির কারিগর">মিষ্টির কারিগর</option>
+                        <option value="নাপিত">নাপিত</option>
+                        <option value="তাঁত শিল্প">তাঁত শিল্প</option>
+                        <option value="লৌহ শিল্প">লৌহ শিল্প</option>
+                        <option value="জুতা শিল্প">জুতা শিল্প</option>
                         <option value="বেকার">বেকার</option>
-                        <option value="শিক্ষার্থী">শিক্ষার্থী</option>
-                        <option value="ব্যবসা">ব্যাবসা</option>
+                        <option value="দিনমজুর">দিনমজুর</option>
                         <option value="অন্যান্য">অন্যান্য</option>
                     </select>
-                    
-                    <!-- ব্যবসা হলে -->
-                    <div id="ecoBusinessType" class="hidden-section mt-2 md:w-1/2">
-                        <input type="text" class="input-field" placeholder="কী ধরণের ব্যবসা?">
-                    </div>
 
                     <!-- অন্যান্য পেশা হলে -->
                     <div id="otherProfessionDetails" class="hidden-section mt-2 md:w-1/2">
@@ -641,22 +702,6 @@
                 </div>
             </div>
         </div>
-
-        <!-- ================= স্বেচ্ছাসেবকের মন্তব্য ও মূল্যায়ন ================= -->
-        <div class="form-section bg-blue-50 border-blue-200">
-            <h2 class="section-title text-blue-800 border-blue-300">স্বেচ্ছাসেবকের সার্বিক মন্তব্য</h2>
-            <div class="space-y-4">
-                <div>
-                    <label class="input-label">উপকারভোগীর বর্তমান অবস্থা সম্পর্কে আপনার মূল্যায়ন (সার্বিক মন্তব্য)</label>
-                    <textarea class="input-field" rows="3" required placeholder="তার পারিবারিক, সামাজিক ও অর্থনৈতিক অবস্থার একটি বাস্তব চিত্র তুলে ধরুন..."></textarea>
-                </div>
-                <div>
-                    <label class="input-label">এই প্রকল্পের জন্য তাকে কেন যোগ্য মনে করছেন?</label>
-                    <textarea class="input-field" rows="3" required placeholder="প্রকল্পের সহায়তা পেলে তিনি কিভাবে স্বাবলম্বী হতে পারবেন এবং তার ঐকান্তিক ইচ্ছা সম্পর্কে লিখুন..."></textarea>
-                </div>
-            </div>
-        </div>
-
         <!-- ================= প্রত্যয়ন ================= -->
         <div class="form-section bg-green-50 border-green-200">
             <h2 class="section-title text-green-700 border-green-300">প্রত্যয়ন</h2>
@@ -665,6 +710,11 @@
                 <span class="font-bold text-green-800">প্রত্যয়নকারী হওয়ার যোগ্যতা:</span> উক্ত ব্যক্তিকে চেনে এমন এলাকার গণ্যমান্য ব্যক্তি, বাড়ির পাশের প্রতিবেশী, মসজিদ/ মাদ্রাসার ইমাম বা মুহতামিম।
             </p>
 
+            <div class="bg-red-50 border border-red-200 rounded-lg p-3 mb-4 flex items-start gap-2">
+                <svg class="w-5 h-5 flex-shrink-0 text-red-600 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                <p class="text-xs md:text-sm font-semibold text-red-700">সতর্কীকরণ: প্রত্যয়নকারীকে অবশ্যই জানিয়ে ও তার সম্মতি নিয়ে এই অংশ পূরণ করতে হবে। তার অজান্তে নাম ব্যবহার করলে আবেদন বাতিল হতে পারে।</p>
+            </div>
+
             <div class="mb-4 bg-white p-3 rounded border border-green-100 shadow-sm">
                 <label class="flex items-start gap-3 cursor-pointer">
                     <input type="checkbox" required id="prottayonCheck" onchange="toggleVis('prottayonFields', this.checked)" class="mt-1 w-5 h-5 text-green-600 focus:ring-green-500 border-gray-300 rounded">
@@ -672,7 +722,7 @@
                 </label>
             </div>
             
-            <div id="prottayonFields" class="hidden-section grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div id="prottayonFields" class="hidden-section grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label class="input-label">প্রত্যয়নকারীর নাম</label>
                     <input type="text" class="input-field" required placeholder="নাম লিখুন">
@@ -684,6 +734,19 @@
                 <div>
                     <label class="input-label">প্রত্যয়নকারীর মোবাইল</label>
                     <input type="tel" class="input-field" required placeholder="01XXXXXXXXX">
+                </div>
+                <div>
+                    <label class="input-label">প্রত্যয়নকারীর সাথে উপকারভোগীর সম্পর্ক</label>
+                    <select class="input-field" required onchange="checkOther(this, 'otherProttayonRelationInput')">
+                        <option value="">নির্বাচন করুন</option>
+                        <option>এলাকার গণ্যমান্য ব্যক্তি</option>
+                        <option>বাড়ির পাশের প্রতিবেশী</option>
+                        <option>মসজিদের ইমাম</option>
+                        <option>মাদ্রাসার মুহতামিম</option>
+                        <option>আত্মীয়</option>
+                        <option value="অন্যান্য">অন্যান্য</option>
+                    </select>
+                    <input type="text" id="otherProttayonRelationInput" class="hidden-section input-field mt-2" placeholder="সম্পর্ক লিখুন">
                 </div>
             </div>
         </div>
@@ -718,6 +781,16 @@
                     <label class="cursor-pointer block">
                         <svg class="mx-auto h-10 w-10 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
                         <span class="block text-sm font-semibold text-gray-700 mt-2">উপকারভোগীর ছবি</span>
+                        <input type="file" accept="image/*" class="hidden">
+                        <span class="text-xs text-blue-600 mt-1 block border border-blue-200 rounded px-2 py-1 bg-white">ফাইল বাছুন</span>
+                    </label>
+                </div>
+
+                <!-- বর্তমান দোকানে কর্মরত ছবি (ডায়নামিক - নির্দিষ্ট দক্ষতাভিত্তিক পেশার জন্য) -->
+                <div id="shopWorkImageBlock" class="hidden-section border-2 border-dashed border-blue-300 p-4 rounded-lg text-center hover:bg-blue-50 transition cursor-pointer">
+                    <label class="cursor-pointer block w-full h-full">
+                        <svg class="mx-auto h-10 w-10 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M5 21V7l8-4v18M13 21V11l6 3v7M9 9v.01M9 12v.01M9 15v.01"></path></svg>
+                        <span class="block text-sm font-semibold text-gray-700 mt-2">বর্তমান দোকানে কর্মরত ছবি</span>
                         <input type="file" accept="image/*" class="hidden">
                         <span class="text-xs text-blue-600 mt-1 block border border-blue-200 rounded px-2 py-1 bg-white">ফাইল বাছুন</span>
                     </label>
@@ -764,6 +837,27 @@
 
 <!-- JavaScript functions -->
 <script>
+    // ================= যোগ্যতা ও শর্তাবলি গেট =================
+    function agreeAndProceed() {
+        document.getElementById('eligibilityModal').classList.add('hidden-section');
+        document.getElementById('mainFormWrapper').classList.remove('hidden-section');
+        document.body.style.overflow = 'auto';
+        window.scrollTo(0, 0);
+    }
+
+    function declineApplication() {
+        document.getElementById('eligibilityModal').classList.add('hidden-section');
+        document.getElementById('declineMessage').classList.remove('hidden-section');
+    }
+
+    function reopenModal() {
+        document.getElementById('declineMessage').classList.add('hidden-section');
+        document.getElementById('eligibilityModal').classList.remove('hidden-section');
+    }
+
+    // মডাল খোলা অবস্থায় পেছনের ফর্ম স্ক্রল লক রাখা
+    document.body.style.overflow = 'hidden';
+
     // বয়সের ক্যালকুলেশন
     function calculateAge() {
         const dobInput = document.getElementById('dob').value;
@@ -787,11 +881,23 @@
         }
     }
 
-    // পেশা পরিবর্তন হ্যান্ডলার (ব্যবসা, বেকার ও অন্যান্য অপশনের জন্য)
+    // পেশা পরিবর্তন হ্যান্ডলার (বেকার, অন্যান্য ও দক্ষতাভিত্তিক পেশার জন্য)
     function handleProfession(val) {
-        toggleVis('ecoBusinessType', val === 'ব্যবসা');
         toggleVis('unemployedDetails', val === 'বেকার');
         toggleVis('otherProfessionDetails', val === 'অন্যান্য');
+
+        // এই দক্ষতাভিত্তিক পেশাগুলোর জন্য বর্তমান দোকানে কর্মরত ছবি আবশ্যক
+        const shopSkillProfessions = ['মিষ্টির কারিগর', 'নাপিত', 'তাঁত শিল্প', 'লৌহ শিল্প', 'জুতা শিল্প'];
+        const shopImageBlock = document.getElementById('shopWorkImageBlock');
+        if(shopImageBlock) {
+            if(shopSkillProfessions.includes(val)) {
+                shopImageBlock.classList.remove('hidden-section');
+                shopImageBlock.style.display = 'block';
+            } else {
+                shopImageBlock.classList.add('hidden-section');
+                shopImageBlock.style.display = 'none';
+            }
+        }
     }
 
     function toggleHouseDetails(val) {
